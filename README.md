@@ -1,4 +1,4 @@
-# ee-mod-__ID__
+# ee-mod-trace-hub
 
 An official eigenEnterprise module in its own repo (`hikaru90/ee-mod-<id>`, plan/phase-module-repos.md).
 It reaches the core only through the vendored SDK (`vendor/eigen-sdk/`, pinned to a `coreApi`
