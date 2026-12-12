@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { HubSpanV1 } from 'eigen-sdk/official'
+import type { HubSpanV1, RequestHandler } from 'eigen-sdk/official'
 import { InstallRefused, type TraceHubRuntime } from '../../../../http'
 import { _deps, DELETE, POST } from './+server'
 import { _deps as one, DELETE as deleteOne } from './[batchId]/+server'
@@ -28,7 +28,7 @@ function runtime(active = true, auth: () => Promise<{ installId: string }> = asy
   }
 }
 
-const call = (handler: typeof POST, method: string, body: string, path = '/api/hub/traces', params: Record<string, string> = {}) =>
+const call = <P extends Record<string, string>>(handler: RequestHandler<P>, method: string, body: string, path = '/api/hub/traces', params: Partial<P> = {}) =>
   handler({ request: new Request(`http://hub.test${path}`, { method, body: body || undefined }), url: new URL(`http://hub.test${path}`), params } as never)
 
 describe('/api/hub/traces (plan/traces-phone-home.md T3)', () => {
