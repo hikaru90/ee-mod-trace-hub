@@ -1,6 +1,11 @@
 {
   "id": "trace-hub",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "coreApi": "^1.0.0",
-  "mounts": [{ "prefix": "/api/hub/traces", "kind": "api" }]
+  "mounts": [
+    {
+      "prefix": "/api/hub/traces",
+      "kind": "api"
+    }
+  ]
 }
